@@ -1,0 +1,10 @@
+# YOLO dataset configuration for the Rotring pen detector.
+# Paths are relative to this file's location.
+
+path: dataset
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: rotring_pen

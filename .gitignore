@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Model weights (the trained detector is shipped; base checkpoints are not)
+*.pt
+!models/best.pt
+*.onnx
+*.engine
+
+# Dataset images and labels (too large for git)
+dataset/**/*.cache
+dataset/raw_images/*
+dataset/labels/*
+dataset/*/images/*
+dataset/*/labels/*
+!dataset/raw_images/.gitkeep
+!dataset/labels/.gitkeep
+!dataset/*/images/.gitkeep
+!dataset/*/labels/.gitkeep
+
+# Training runs
+runs/*
+!runs/.gitkeep
+
+# Inference output
+output/*
+!output/.gitkeep
