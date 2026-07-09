@@ -1,5 +1,16 @@
 <div align="center">
 
+# 🖊️ Rotring Pen Detector
+
+**A custom single-class YOLO11 detector that finds one specific Rotring mechanical pencil in any photo**
+
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Ultralytics YOLO11](https://img.shields.io/badge/YOLO11n-Ultralytics-111F68)](https://github.com/ultralytics/ultralytics)
+[![mAP@50](https://img.shields.io/badge/mAP%4050-90.3%25-success)](#results)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
+</div>
+
 ---
 
 ## Table of Contents
@@ -39,9 +50,9 @@ The pipeline is built on **Ultralytics YOLO11** (the lightweight `yolo11n` varia
 
 | Original | Detection |
 | :------: | :-------: |
-|          |          |
-|          |          |
-|          |          |
+| <img src="assets/demo/IMG_7520_original.jpg" width="300" alt="Original photo — pen on desk"/> | <img src="assets/demo/IMG_7520_detected.jpg" width="300" alt="Detected pen on desk"/> |
+| <img src="assets/demo/IMG_7599_original.jpg" width="300" alt="Original photo — pen in scene"/> | <img src="assets/demo/IMG_7599_detected.jpg" width="300" alt="Detected pen in scene"/> |
+| <img src="assets/demo/IMG_7626_original.jpg" width="300" alt="Original photo — pen partially occluded"/> | <img src="assets/demo/IMG_7626_detected.jpg" width="300" alt="Detected partially occluded pen"/> |
 
 ## Project Pipeline
 
@@ -70,10 +81,10 @@ The dataset consists of **117 self-collected photos** of a single Rotring mechan
 
 Sample training images (drawn from the actual dataset):
 
-|  |  |  |
+| | | |
 | :-: | :-: | :-: |
-|  |  |  |
-|  |  |  |
+| <img src="assets/dataset/IMG_7523.jpg" width="230" alt="Training sample 1"/> | <img src="assets/dataset/IMG_7529.jpg" width="230" alt="Training sample 2"/> | <img src="assets/dataset/IMG_7567.jpg" width="230" alt="Training sample 3"/> |
+| <img src="assets/dataset/IMG_7573.jpg" width="230" alt="Training sample 4"/> | <img src="assets/dataset/IMG_7591.jpg" width="230" alt="Training sample 5"/> | <img src="assets/dataset/IMG_7607.jpg" width="230" alt="Training sample 6"/> |
 
 ### Annotation
 
@@ -118,8 +129,8 @@ The best checkpoint is automatically copied to `models/best.pt`. Full run artifa
 
 Final validation metrics (23 images, from `results.csv`, epoch 50):
 
-| Metric              |      Value      |
-| ------------------- | :-------------: |
+| Metric        |   Value   |
+| ------------- | :-------: |
 | **Precision** | **0.899** |
 | **Recall**    | **0.826** |
 | **mAP@50**    | **0.903** |
@@ -127,27 +138,27 @@ Final validation metrics (23 images, from `results.csv`, epoch 50):
 
 ### Training curves
 
-<img src="assets/training/results.png" width="820"/>
+<img src="assets/training/results.png" width="820" alt="Training and validation loss and metric curves"/>
 
 Box, classification, and DFL losses fall steadily on both train and validation with no divergence — the model converges without overfitting, while precision, recall, and both mAP metrics climb throughout the 50 epochs.
 
 ### Precision–Recall curve
 
-<img src="assets/training/BoxPR_curve.png" width="480"/>
+<img src="assets/training/BoxPR_curve.png" width="480" alt="Precision-Recall curve, area = 0.903"/>
 
 The PR curve stays near the top-right corner (area = 0.903 = mAP@50), meaning the model keeps precision high even as it recovers most ground-truth instances.
 
 ### F1–Confidence curve
 
-<img src="assets/training/BoxF1_curve.png" width="480"/>
+<img src="assets/training/BoxF1_curve.png" width="480" alt="F1 vs confidence curve"/>
 
 F1 peaks broadly around mid-range confidence thresholds, so detection quality is robust to the exact threshold choice — the default 0.25 sits comfortably inside the plateau.
 
 ### Precision & Recall vs Confidence
 
-|  |  |
-| :-: | :-: |
-|  |  |
+| Precision vs Confidence | Recall vs Confidence |
+| :---------------------: | :------------------: |
+| <img src="assets/training/BoxP_curve.png" width="400" alt="Precision vs confidence curve"/> | <img src="assets/training/BoxR_curve.png" width="400" alt="Recall vs confidence curve"/> |
 
 Precision reaches 1.0 well below maximum confidence (left), while recall degrades gracefully as the threshold rises (right) — together they show a well-calibrated detector.
 
@@ -155,7 +166,7 @@ Precision reaches 1.0 well below maximum confidence (left), while recall degrade
 
 | Raw | Normalized |
 | :-: | :--------: |
-|    |            |
+| <img src="assets/training/confusion_matrix.png" width="400" alt="Confusion matrix (raw counts)"/> | <img src="assets/training/confusion_matrix_normalized.png" width="400" alt="Confusion matrix (normalized)"/> |
 
 Nearly all `rotring_pen` instances are classified correctly; confusion with background is minimal and there are no false classes (single-class task).
 
@@ -163,24 +174,26 @@ Nearly all `rotring_pen` instances are classified correctly; confusion with back
 
 | Augmented training batch | Validation predictions |
 | :----------------------: | :--------------------: |
-|                          |                        |
+| <img src="assets/training/train_batch0.jpg" width="400" alt="Mosaic-augmented training batch"/> | <img src="assets/training/val_batch0_pred.jpg" width="400" alt="Model predictions on a validation batch"/> |
 
-Left: mosaic-augmented training samples as YOLO ingests them. Right: the model's own predictions on a validation batch. Label distribution and box statistics: 
+Left: mosaic-augmented training samples as YOLO ingests them. Right: the model's own predictions on a validation batch. Label distribution and box statistics:
+
+<img src="assets/training/labels.jpg" width="480" alt="Label distribution and bounding-box statistics"/>
 
 ## Inference Examples
 
 Detections on images **never seen during training** — the held-out test set (11 of 12 detected, confidences 0.88–0.95) plus a brand-new photo taken after training (bottom right):
 
-|  |  |  |
+| | | |
 | :-: | :-: | :-: |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| <img src="assets/demo/IMG_7531_detected.jpg" width="230" alt="Test detection 1"/> | <img src="assets/demo/IMG_7532_detected.jpg" width="230" alt="Test detection 2"/> | <img src="assets/demo/IMG_7535_detected.jpg" width="230" alt="Test detection 3"/> |
+| <img src="assets/demo/IMG_7546_detected.jpg" width="230" alt="Test detection 4"/> | <img src="assets/demo/IMG_7549_detected.jpg" width="230" alt="Test detection 5"/> | <img src="assets/demo/IMG_7553_detected.jpg" width="230" alt="Test detection 6"/> |
+| <img src="assets/demo/IMG_7604_detected.jpg" width="230" alt="Test detection 7"/> | <img src="assets/demo/IMG_7631_detected.jpg" width="230" alt="Test detection 8"/> | <img src="assets/demo/IMG_7636_detected.jpg" width="230" alt="Brand-new photo taken after training"/> |
 
 ## Folder Structure
 
 ```
-yolo-custom-detector/
+rotring-pen-detector/
 │
 ├── assets/                 # README images (demo, dataset samples, training plots)
 │   ├── demo/
@@ -220,8 +233,8 @@ yolo-custom-detector/
 Requires **Python 3.11+**.
 
 ```bash
-git clone https://github.com/gorkemergune/yolo-custom-detector.git
-cd yolo-custom-detector
+git clone https://github.com/gorkemergune/rotring-pen-detector.git
+cd rotring-pen-detector
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
