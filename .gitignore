@@ -35,3 +35,6 @@ runs/*
 # Inference output
 output/*
 !output/.gitkeep
+
+
+yolo.txt

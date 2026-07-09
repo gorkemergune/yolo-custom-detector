@@ -23,6 +23,7 @@
 - [Training](#training)
 - [Results](#results)
 - [Inference Examples](#inference-examples)
+- [Known Limitations](#known-limitations)
 - [Folder Structure](#folder-structure)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -189,6 +190,16 @@ Detections on images **never seen during training** — the held-out test set (1
 | <img src="assets/demo/IMG_7531_detected.jpg" width="230" alt="Test detection 1"/> | <img src="assets/demo/IMG_7532_detected.jpg" width="230" alt="Test detection 2"/> | <img src="assets/demo/IMG_7535_detected.jpg" width="230" alt="Test detection 3"/> |
 | <img src="assets/demo/IMG_7546_detected.jpg" width="230" alt="Test detection 4"/> | <img src="assets/demo/IMG_7549_detected.jpg" width="230" alt="Test detection 5"/> | <img src="assets/demo/IMG_7553_detected.jpg" width="230" alt="Test detection 6"/> |
 | <img src="assets/demo/IMG_7604_detected.jpg" width="230" alt="Test detection 7"/> | <img src="assets/demo/IMG_7631_detected.jpg" width="230" alt="Test detection 8"/> | <img src="assets/demo/IMG_7636_detected.jpg" width="230" alt="Brand-new photo taken after training"/> |
+
+## Known Limitations
+
+The detector is trained on **one specific black Rotring mechanical pencil**, so it does not generalize to other Rotring models. In testing, a photo of a **white Rotring pencil** was **not detected**: at the default confidence threshold (0.25) the model returned no detection, and only at an extremely low threshold (0.01) did it produce a spurious ~1.1% box that was not even placed on the pen. This is expected behavior — the goal of the project is single-object recognition, not general "Rotring pen" detection. To recognize a different pen, add photos of it to the dataset and retrain (see [Train on your own object](#train-on-your-own-object)).
+
+| White Rotring — not detected |
+| :-: |
+| <img src="assets/demo/white_rotring_not_detected.jpg" width="300" alt="White Rotring pencil — no detection at default confidence"/> |
+
+*A clearly visible white Rotring pencil produces no bounding box at the default threshold, since it is a different pen from the one the model was trained on.*
 
 ## Folder Structure
 
